@@ -1,0 +1,19 @@
+environments:
+  dev:
+    project: "gcp-accelerator-380712"
+
+    region: "us-central1"
+
+    composer_environment: "ingestion-composer"
+
+    artifact_storage:
+      bucket: "talk_etl"
+      path_prefix: pipelines
+
+    variables:
+      # TODO: Replace with your service account
+      service_account: "YOUR_SERVICE_ACCOUNT"
+      network_uri: projects/gcp-accelerator-380712/global/networks/default
+
+    pipelines:
+      - source: de-agent.yaml
