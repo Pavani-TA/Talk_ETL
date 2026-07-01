@@ -18,4 +18,14 @@ triggers:
       timezone: 'UTC'
 
 # Add your jobs here
-actions: []
+actions:
+  - pipeline:
+      name: new_dataform_pipeline_1782911349340
+      framework:
+        dataform:
+          dataformService:
+            location: us-central1
+            projectId: gcp-accelerator-380712
+            repositoryId: data_engineer_agent
+tags:
+  - job:datacloud:vscode
