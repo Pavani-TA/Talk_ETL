@@ -12,7 +12,7 @@ environments:
 
     variables:
       # TODO: Replace with your service account
-      service_account: "YOUR_SERVICE_ACCOUNT"
+      service_account: "483943278625-compute@developer.gserviceaccount.com"
       network_uri: projects/gcp-accelerator-380712/global/networks/default
 
     pipelines:
