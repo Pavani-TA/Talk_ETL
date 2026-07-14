@@ -1,0 +1,19 @@
+config {
+  type: "incremental",
+  schema: "silver",
+  name: "customer",
+  description: "This table was generated from an Excel specification.",
+  uniqueKey: ["customer_id"],
+  dependencies: ["raw_customers"],
+}
+
+
+
+SELECT
+raw_customers.customer_id AS customer_id,
+raw_customers.full_name AS name,
+lower(trim(email)) AS email,
+SAFE_CAST(signup_date as date) AS date,
+raw_customers.region AS region,
+raw_customers.ingestion_timestamp AS timestamp
+FROM ${ref("raw_customers")} AS raw_customers
