@@ -1,0 +1,22 @@
+config {
+  type: "table",
+  description: "Cleaned and verified customer master table",
+  assertions: {
+    // Structural Rule: A customer ID must be completely unique and never null
+    uniqueKey: ["customer_id"],
+    nonNull: ["customer_id", "email"]
+  }
+}
+
+SELECT 
+  TRIM(customer_id) AS customer_id,
+  TRIM(full_name) AS full_name,
+  LOWER(TRIM(email)) AS email,
+  -- Fix data type: Convert raw string date to an actual DATE object
+  SAFE.PARSE_DATE('%Y-%m-%d', signup_date) AS signup_date,
+  COALESCE(region, 'Unknown') AS region,
+  ingestion_timestamp
+FROM ${ref("raw_customers")}
+-- Drop bad records early
+WHERE customer_id IS NOT NULL 
+  AND email LIKE '%@%'

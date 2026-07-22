@@ -10,24 +10,18 @@ const sourceFiles = [
 ];
 
 sourceFiles.forEach((filename) => {
-  const tableName = `raw_${filename.replace(/\.csv$/i, '')}`;
+  const tableName = `raw1_${filename.replace(/\.csv$/i, '')}`;
   const uri = `${targetBucket}/${filename}.csv`;
 
-  operate(tableName, {
-    type: 'load',
-    hasOutput: false,
-    operation: (ctx) => {
-      const sql = `
-        CREATE OR REPLACE EXTERNAL TABLE \`${ctx.database}.bronze.${tableName}\`
-        OPTIONS (
-          format='CSV',
-          skip_leading_rows=1,
-          uris=['${uri}'],
-          autodetect=true
-        )
-      `;
-
-      return ctx.run(sql);
-    },
-  });
+  operate(tableName)
+    .schema("bronze")
+    .hasOutput(false)
+    .queries((ctx) => `
+      CREATE OR REPLACE external TABLE \`${ctx.database()}.bronze.${tableName}\`
+      OPTIONS(
+    format = 'CSV',
+    uris = ['${uri}'],
+    skip_leading_rows = 1
+  )
+    `);
 });
