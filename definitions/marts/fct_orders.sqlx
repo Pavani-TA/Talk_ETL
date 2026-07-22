@@ -1,0 +1,24 @@
+config {
+  type: "table",
+  description: "Cleaned and transactional orders fact table",
+  assertions: {
+    uniqueKey: ["order_id"],
+    nonNull: ["order_id", "customer_id", "product_id"],
+    // Business logic rules:
+    rowConditions: [
+      "quantity_purchased > 0",
+      "total_amount >= 0"
+    ]
+  }
+}
+
+SELECT 
+  TRIM(order_id) AS order_id,
+  TRIM(customer_id) AS customer_id,
+  TRIM(product_id) AS product_id,
+  order_timestamp,
+  quantity_purchased,
+  total_amount,
+  ingestion_timestamp
+FROM ${ref("raw_orders")}
+WHERE order_id IS NOT NULL

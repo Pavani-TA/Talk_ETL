@@ -1,0 +1,13 @@
+config { type: "assertion" }
+
+-- This query looks for broken relationships. 
+-- Dataform fails the pipeline if this returns even 1 row.
+SELECT order_id, customer_id FROM ${ref("fct_orders")}
+WHERE customer_id NOT IN (SELECT customer_id FROM ${ref("dim_customers")})
+
+UNION ALL
+
+SELECT order_id, product_id FROM ${ref("fct_orders")}
+WHERE product_id NOT IN (SELECT product_id FROM (
+  SELECT TRIM(product_id) AS product_id FROM ${ref("raw_products")}
+))

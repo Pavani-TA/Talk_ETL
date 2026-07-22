@@ -1,0 +1,6 @@
+config {
+  type: "assertion",
+  description: "Fails if any column tagged with PII in Dataplex contains invalid or null data"
+}
+
+${dataplex_helpers.buildAssertionForPII(ref("dim_customers"), "dim_customers", "dataform")}
